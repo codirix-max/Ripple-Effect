@@ -1,0 +1,70 @@
+:root {
+  --ripple-size: 350px;
+  --duration: 4000ms;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #181818;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  background: #0f0f12;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.hint {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  opacity: 0.75;
+  font-size: 14px;
+  user-select: none;
+}
+
+.ripple {
+  position: absolute;
+  width: var(--ripple-size);
+  height: var(--ripple-size);
+  margin-left: calc(var(--ripple-size) / -2);
+  margin-top: calc(var(--ripple-size) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 1;
+  animation: ripple-grow var(--duration) linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes ripple-grow {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Crack effect overlay */
+.crack-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/9s7Q8aG.png') center/cover no-repeat;
+  pointer-events: none;
+  z-index: 100;
+  animation: crack-fade 5s forwards;
+}
+
+@keyframes crack-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
